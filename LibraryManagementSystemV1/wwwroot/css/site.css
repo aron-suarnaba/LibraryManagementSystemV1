@@ -1,0 +1,55 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-size: 14px;
+    background-color: #fff;
+    overflow: hidden; /* Stops overall body scrolling */
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+/* Master Layout Container */
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Fixed-width Left Sidebar Structure */
+.app-sidebar {
+    width: 260px; /* Predictable, uniform dashboard width */
+    min-width: 260px;
+    height: 100vh;
+    background-color: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+/* Dynamic Right Workspace */
+.app-content-area {
+    flex-grow: 1; /* Automatically takes all leftover horizontal space */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Independent Internal Content Scroll Engine */
+.app-main-content {
+    flex-grow: 1;
+    overflow-y: auto; /* Only data inside here scrolls if it's too long */
+    padding: 2rem;
+}
+
+/* Form & Focus Overrides */
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}

@@ -1,0 +1,57 @@
+﻿using LibraryManagementSystemV1.Data;
+using LibraryManagementSystemV1.Models;
+using LibraryManagementSystemV1.Services;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
+namespace LibraryManagementSystemV1.Controllers
+{
+    public class BooksController : Controller
+    {
+        private readonly IBookService _bookService;
+
+        public BooksController(IBookService bookService)
+        {
+            _bookService = bookService;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Index()
+        {
+            var viewModel = await _bookService.GetBookIndexDataAsync();
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([Bind("Title, ISBN, Price, PublishDate, AuthorId, CategoryId")] Books book)
+        {
+            if (ModelState.IsValid)
+            {
+                await _bookService.CreateBookAsync(book);
+                return RedirectToAction(nameof(Index));
+            }
+
+            ViewData["OpenModalOnLoad"] = true;
+            var viewModel = await _bookService.GetBookIndexDataAsync();
+            return View("Index", viewModel);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(int id)
+        {
+            var book = await _bookService.GetBookByIdAsync(id);
+            if (book == null)
+            {
+                return NotFound();
+            }
+
+            var lookupData = await _bookService.GetBookIndexDataAsync();
+            ViewData["Authors"] = lookupData.AuthorList;
+            ViewData["Categories"] = lookupData.CategoryList;
+
+            return View(book);
+        }
+    }
+}

@@ -1,0 +1,89 @@
+﻿@model LibraryManagementSystemV1.Models.BookIndexViewModel
+
+@{
+    ViewData["Title"] = "Library Management System - Books";
+}
+
+<div class="container">
+    <h1>Books</h1>
+    <div class="row align-items-center">
+        <div class="col-md-4">
+            <button class="btn btn-success my-2" data-bs-toggle="modal" data-bs-target="#AddBooksModals">Add New Book</button>
+        </div>
+
+        <div class="col-md-4">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Search" id="searchBooks" />
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="filterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-funnel-fill"></i>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="filterDropdown">
+                    <li><a class="dropdown-item" href="#">Name</a></li>
+                    <li><a class="dropdown-item" href="#">Price</a></li>
+                    <li><a class="dropdown-item" href="#">Published Date</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Published Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model.Books)
+            {
+                <tr>
+                    <td>@book.BookId</td>
+                    <td>@book.Title</td>
+                    <td>@(book.Authors != null ? $"{book.Authors.FirstName} {book.Authors.LastName}" : "Unknown Author")</td>
+                    <td>@book.PublishDate.ToString("MM-dd-yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="AddBooksModals" tabindex="-1" aria-labelledby="AddBooksModalsLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title" id="AddBooksModalsLabel">Add New Book</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+
+            <div class="modal-body">
+                <partial name="_AddBooksPartial" model="new LibraryManagementSystemV1.Models.Books()" view-data='new ViewDataDictionary(ViewData) {{ "Authors", Model.AuthorList }, { "Categories", Model.CategoryList } }' />
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+@{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+ }
+}
+
+@if (ViewData["OpenModalOnLoad"] != null && (bool)ViewData["OpenModalOnLoad"])
+{
+    <script>
+        document.addEventListener("DOMContentLoaded", function(){
+            var myModal = new bootstrap.Modal(document.getElementById('AddBooksModals'));
+            myModal.show();
+        });
+    </script>
+}

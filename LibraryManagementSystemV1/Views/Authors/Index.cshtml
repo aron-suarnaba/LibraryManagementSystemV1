@@ -1,0 +1,59 @@
+﻿@model IEnumerable<LibraryManagementSystemV1.Models.Authors>
+
+@{
+    ViewData["Title"] = "Library Management System - Authors";
+}
+
+<div class="container">
+    <h1>Authors</h1>
+
+    <div class="row align-items-center">
+        <div class="col-md-4">
+            <button class="btn btn-success my-2" data-bs-toggle="modal" data-bs-target="AddAuthorsModals">
+                <i class="bi bi-person-fill-add me-1"></i>
+                Add New Author
+            </button>
+        </div>
+        <div class="col-md-4">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Search" id="searchAuthor" />
+                <span class="input-group-text">
+                    <i class="bi bi-search"></i>
+                </span>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dropdown">
+                <button class="btn btn-secondary dropdown-toggle" type="button" id="filteredDropdownAuthor" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-funnel-fill"></i>
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="filteredDropdownAuthor">
+                    <li><a class="dropdown-item" href="">Name</a></li>
+                    <li><a class="dropdown-item" href="">Name</a></li>
+                    <li><a class="dropdown-item" href="">Name</a></li>
+                </ul>
+            </div>
+        </div>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Bio</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var author in Model)
+                {
+                    <tr>
+                        <td>@author.AuthorId</td>
+                        <td>@author.FirstName</td>
+                        <td>@author.LastName</td>
+                        <td>@author.Bio</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

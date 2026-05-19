@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Library Management System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/LibraryManagementSystemV1.styles.css" asp-append-version="true" />
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <aside class="app-sidebar p-3">
+            <div class="mb-4 px-3 pt-2">
+                <a class="navbar-brand fw-bold text-primary fs-5" asp-area="" asp-controller="Home" asp-action="Index">
+                    LMS Dashboard
+                </a>
+            </div>
+            
+            <h6 class="text-muted px-3 mb-3 text-uppercase font-monospace fs-7">Management</h6>
+
+            @{
+                var currentController = ViewContext.RouteData.Values["Controller"]?.ToString();
+                var currentAction = ViewContext.RouteData.Values["Action"]?.ToString();
+            }
+
+            <ul class="nav nav-pills flex-column gap-1 mb-auto">
+                <li class="nav-item">
+                    <a class="nav-link text-dark @(currentController == "Home" && currentAction == "Index" ? "active text-white" : "")" asp-area="" asp-controller="Home" asp-action="Index">
+                        <i class="bi bi-house-door me-2"></i>Home
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark @(currentController == "Books" && currentAction == "Index" ? "active text-white" : "")" asp-area="" asp-controller="Books" asp-action="Index">
+                        <i class="bi bi-book me-2"></i>Books Catalog
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark @(currentController == "Authors" && currentAction == "Index" ? "active text-white" : "")" asp-area="" asp-controller="Authors" asp-action="Index">
+                        <i class="bi bi-person-fill me-2"></i>Authors
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-dark @(currentController == "Home" && currentAction == "Privacy" ? "active text-white" : "")" asp-area="" asp-controller="Home" asp-action="Privacy">
+                        <i class="bi bi-shield-lock me-2"></i>Privacy Security
+                    </a>
+                </li>
+            </ul>
+            
+            <hr />
+            
+            <div class="p-3 bg-white border rounded text-muted small mb-2">
+                <a class="nav-link text-danger" asp-area="">Logout</a>
+            </div>
+        </aside>
+
+        <div class="app-content-area">
+            
+            <header>
+                <nav class="navbar navbar-expand navbar-light bg-white border-bottom py-3 px-4">
+                    <div class="container-fluid p-0">
+                        <span class="navbar-text h5 m-0 text-dark fw-semibold">@ViewData["Title"]</span>
+                        <ul class="navbar-nav ms-auto">
+                            <li class="nav-item">
+                                <span class="nav-link text-muted"><i class="bi bi-person-circle me-1"></i> Welcome, Admin</span>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+            </header>
+            
+            <main role="main" class="app-main-content">
+                @RenderBody()
+            </main>
+
+            <footer class="border-top footer text-muted py-3 px-4 bg-light text-center">
+                <div>
+                    &copy; 2026 - Library Management System - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                </div>
+            </footer>
+            
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
