@@ -7,5 +7,6 @@ namespace LibraryManagementSystemV1.Services
         Task<BookIndexViewModel> GetBookIndexDataAsync();
         Task<bool> CreateBookAsync(Books book);
         Task<Books?> GetBookByIdAsync(int id);
+        Task<bool> UpdateBookAsync(Books book);
     }
 }

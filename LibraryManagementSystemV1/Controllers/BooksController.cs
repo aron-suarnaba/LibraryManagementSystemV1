@@ -53,5 +53,32 @@ namespace LibraryManagementSystemV1.Controllers
 
             return View(book);
         }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(int id, [Bind("Id", "Title", "ISBN", "Price", "PublishedDate", "AuthorId", "CategoryId")] Books book)
+        {
+            if(id != book.BookId)
+            {
+                return BadRequest();
+            }
+
+            if (ModelState.IsValid)
+            {
+                var success = await _bookService.UpdateBookAsync(book);
+                if (success)
+                {
+                    return RedirectToAction(nameof(Index));
+;               }
+
+                ModelState.AddModelError("", "The book could not be updated. It may have been modified or deleted by another user.");
+            }
+
+            var viewModel = await _bookService.GetBookIndexDataAsync();
+            ViewData["Authors"] = viewModel.AuthorList;
+            ViewData["Categories"] = viewModel.CategoryList;
+
+            return View("Index", viewModel);
+        }
     }
 }

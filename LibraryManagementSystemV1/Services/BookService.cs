@@ -17,8 +17,8 @@ namespace LibraryManagementSystemV1.Services
         public async Task<BookIndexViewModel> GetBookIndexDataAsync()
         {
             var books = await _context.Books
-            .Include(a => a.Authors)
-            .Include(c => c.Categories)
+            .Include(b => b.Authors)
+            .Include(b => b.Categories)
             .ToListAsync();
 
             var categories = await _context.Categories.ToListAsync();
@@ -52,8 +52,32 @@ namespace LibraryManagementSystemV1.Services
         {
             return await _context.Books
                 .Include(b => b.Authors)
-                .Include(c => c.Categories)
+                .Include(b => b.Categories)
                 .FirstOrDefaultAsync(b => b.BookId == id);
+        }
+
+        public async Task<bool> UpdateBookAsync(Books book)
+        {
+            _context.Entry(book).State = EntityState.Modified;
+
+            try
+            {
+                var result = await _context.SaveChangesAsync();
+                return result > 0;
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                if (!BookExists(book.BookId))
+                {
+                    return false;
+                }
+                throw;
+            }
+        }
+
+        private bool BookExists(int id)
+        {
+            return _context.Books.Any(e => e.BookId == id);
         }
 
     }

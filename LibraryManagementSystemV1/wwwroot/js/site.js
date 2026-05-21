@@ -1,4 +1,10 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿const today = new Date().toLocaleDateString('en-CA');
 
-// Write your JavaScript code.
+const formattedDate = new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric'
+}).format(new Date);
+
+document.getElementById("createdPublishDate").value = today;
+document.getElementsByClassName("formattedDate").textContent = formattedDate;

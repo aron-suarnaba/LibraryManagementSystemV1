@@ -40,6 +40,7 @@
                 <th>Title</th>
                 <th>Author</th>
                 <th>Published Date</th>
+                <th>Action</th>
             </tr>
         </thead>
         <tbody>
@@ -49,7 +50,23 @@
                     <td>@book.BookId</td>
                     <td>@book.Title</td>
                     <td>@(book.Authors != null ? $"{book.Authors.FirstName} {book.Authors.LastName}" : "Unknown Author")</td>
-                    <td>@book.PublishDate.ToString("MM-dd-yyyy")</td>
+                    <td class="formattedDate">@book.PublishDate</td>
+                    <td>
+                        <button type="button"
+                                class="btn btn-warning text-white edit-book-btn"
+                                data-bs-toggle="modal"
+                                data-bs-target="#EditBooksModals"
+                                data-id="@book.BookId"
+                                data-title="@book.Title"
+                                data-isbn="@book.ISBN"
+                                data-price="@book.Price"
+                                data-date="@book.PublishDate.ToString("yyyy-MM-dd")"
+                                data-author="@book.AuthorId"
+                                data-category="@book.CategoryId">
+                            <i class="bi bi-pen-fill"></i>
+                        </button>                        
+                        <button type="button" class="btn btn-danger"><i class="bi bi-trash-fill"></i></button>
+                    </td>
                 </tr>
             }
         </tbody>
@@ -72,10 +89,50 @@
     </div>
 </div>
 
+<div class="modal fade" id="EditBooksModals" tabindex="-1" aria-labelledby="EditBooksModalsLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="EditBooksModalsLabel">Edit Books</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <partial name="_EditBooksPartial" model="new LibraryManagementSystemV1.Models.Books()" view-data='new ViewDataDictionary(ViewData) {{ "Authors", Model.AuthorList }, { "Categories", Model.CategoryList } }' />
+            </div>
+        </div>
+    </div>
+</div>
+
 @section Scripts {
-@{
+    @{
         await Html.RenderPartialAsync("_ValidationScriptsPartial");
- }
+    }
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const editButtons = document.querySelectorAll('.edit-book-btn');
+            
+            editButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const id = this.getAttribute('data-id');
+                    const title = this.getAttribute('data-title');
+                    const isbn = this.getAttribute('data-isbn');
+                    const price = this.getAttribute('data-price');
+                    const date = this.getAttribute('data-date');
+                    const authorId = this.getAttribute('data-author');
+                    const categoryId = this.getAttribute('data-category');
+
+                    document.getElementById('edit-id').value = id;
+                    document.getElementById('edit-title').value = title;
+                    document.getElementById('edit-isbn').value = isbn;
+                    document.getElementById('edit-price').value = price;
+                    document.getElementById('edit-date').value = date;
+                    document.getElementById('edit-author').value = authorId;
+                    document.getElementById('edit-category').value = categoryId;
+                });
+            });
+        });
+    </script>
 }
 
 @if (ViewData["OpenModalOnLoad"] != null && (bool)ViewData["OpenModalOnLoad"])
