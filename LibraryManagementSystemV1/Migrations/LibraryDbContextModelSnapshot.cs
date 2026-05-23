@@ -22,6 +22,72 @@ namespace LibraryManagementSystemV1.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("LibraryManagementSystemV1.Models.Authentication", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<DateTime?>("LastLogin")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PasswordHash")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserRole")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Username")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Authentications");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            CreatedAt = new DateTime(2026, 5, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "superadmin@library.com",
+                            PasswordHash = "$2a$11$hBca3//Dj470/EmhTgMll.5/qwdA6IIDQglUSrF0iYiHNtB4B0aYW",
+                            UserRole = "Superadmin",
+                            Username = "Super Admin"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 5, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "admin@library.com",
+                            PasswordHash = "$2a$11$4kXqj3H95IHYAbUD9EZMPOZTO6XWNlEw2Ceg4G4LeLPx3zI5YcKjO",
+                            UserRole = "Admin",
+                            Username = "Admin"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            CreatedAt = new DateTime(2026, 5, 22, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Email = "user@library.com",
+                            PasswordHash = "$2a$11$e5383GLFV2QngfYGF8feguwPlfbb3g920EWq1WIS22TZJ40UnEO7q",
+                            UserRole = "User",
+                            Username = "User"
+                        });
+                });
+
             modelBuilder.Entity("LibraryManagementSystemV1.Models.Authors", b =>
                 {
                     b.Property<int>("AuthorId")
@@ -151,7 +217,7 @@ namespace LibraryManagementSystemV1.Migrations
                             CategoryId = 1,
                             ISBN = "978-0553293357",
                             Price = 15.99m,
-                            PublishDate = new DateOnly(1, 1, 1),
+                            PublishDate = new DateOnly(1951, 6, 1),
                             Title = "Foundation"
                         },
                         new
@@ -161,7 +227,7 @@ namespace LibraryManagementSystemV1.Migrations
                             CategoryId = 2,
                             ISBN = "978-1234567890",
                             Price = 25.50m,
-                            PublishDate = new DateOnly(1, 1, 1),
+                            PublishDate = new DateOnly(1843, 1, 1),
                             Title = "The Analytical Engine"
                         });
                 });

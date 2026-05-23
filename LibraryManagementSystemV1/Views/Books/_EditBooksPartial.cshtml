@@ -1,6 +1,6 @@
 ﻿@model LibraryManagementSystemV1.Models.Books
 
-<form asp-action="Edit" method="post">
+<form asp-controller="Books" asp-action="Edit" method="post">
     <!-- Hidden input field for the Primary Key -->
     <input type="hidden" asp-for="BookId" id="edit-id" />
 

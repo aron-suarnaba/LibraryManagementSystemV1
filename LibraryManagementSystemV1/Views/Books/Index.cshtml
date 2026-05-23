@@ -135,12 +135,14 @@
     </script>
 }
 
-@if (ViewData["OpenModalOnLoad"] != null && (bool)ViewData["OpenModalOnLoad"])
+@if (ViewData["OpenModalOnLoad"] != null)
 {
     <script>
         document.addEventListener("DOMContentLoaded", function(){
-            var myModal = new bootstrap.Modal(document.getElementById('AddBooksModals'));
-            myModal.show();
+            const editBtn = document.querySelector('.edit-book-btn[data-id="@ViewData["OpenEditModalOnLoad]"]');
+            if(editBtn){
+                editBtn.click();
+            }
         });
     </script>
 }

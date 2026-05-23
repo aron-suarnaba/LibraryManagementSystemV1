@@ -1,5 +1,6 @@
 using LibraryManagementSystemV1.Data;
 using LibraryManagementSystemV1.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 
 namespace LibraryManagementSystemV1
@@ -15,6 +16,12 @@ namespace LibraryManagementSystemV1
 
             var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
+            builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+                .AddCookie(options =>
+                {
+                    options.LoginPath = "/Authentication/Login";
+                    options.AccessDeniedPath = "/Account/AccessDenied";
+                });
             builder.Services.AddDbContext<LibraryDbContext>(options => options.UseSqlServer(connectionString));
             builder.Services.AddScoped<IBookService, BookServices>();
 

@@ -53,7 +53,25 @@
             <hr />
             
             <div class="p-3 bg-white border rounded text-muted small mb-2">
-                <a class="nav-link text-danger" asp-area="">Logout</a>
+                <ul class="navbar-nav ms-auto">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item d-flex align-items-center">
+                                <span class="nav-link text-dark me-2">Hello, @User.Identity.Name! (@User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value)</span>
+                            </li>
+                            <li class="nav-item">
+                                <form asp-controller="Account" asp-action="Logout" method="post" class="form-inline">
+                                    <button type="submit" class="btn btn-link nav-link text-dark" style="border:none; background:none;">Logout</button>
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark" asp-controller="Authentication" asp-action="Login">Login</a>
+                            </li>
+                        }
+                    </ul>
             </div>
         </aside>
 

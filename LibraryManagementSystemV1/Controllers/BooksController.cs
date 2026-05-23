@@ -56,9 +56,9 @@ namespace LibraryManagementSystemV1.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id", "Title", "ISBN", "Price", "PublishedDate", "AuthorId", "CategoryId")] Books book)
+        public async Task<IActionResult> Edit([Bind("BookId,Title,ISBN,Price,PublishDate,AuthorId,CategoryId")] Books book)
         {
-            if(id != book.BookId)
+            if(book.BookId <= 0)
             {
                 return BadRequest();
             }
@@ -69,10 +69,11 @@ namespace LibraryManagementSystemV1.Controllers
                 if (success)
                 {
                     return RedirectToAction(nameof(Index));
-;               }
-
+                }
                 ModelState.AddModelError("", "The book could not be updated. It may have been modified or deleted by another user.");
             }
+
+            ViewData["OpenEditModalOnLoad"] = book.BookId;
 
             var viewModel = await _bookService.GetBookIndexDataAsync();
             ViewData["Authors"] = viewModel.AuthorList;
