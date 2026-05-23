@@ -30,7 +30,6 @@ namespace LibraryManagementSystemV1.Data
                     Id = 1,
                     Username = "Super Admin",
                     Email = "superadmin@library.com",
-                    // Pre-computed BCrypt hash for "Password01"
                     PasswordHash = "$2a$11$hBca3//Dj470/EmhTgMll.5/qwdA6IIDQglUSrF0iYiHNtB4B0aYW",
                     UserRole = Role.Superadmin,
                     CreatedAt = new DateTime(2026, 5, 22, 0, 0, 0, DateTimeKind.Utc),
@@ -40,7 +39,7 @@ namespace LibraryManagementSystemV1.Data
                     Id = 2,
                     Username = "Admin",
                     Email = "admin@library.com",
-                    PasswordHash = "$2a$11$4kXqj3H95IHYAbUD9EZMPOZTO6XWNlEw2Ceg4G4LeLPx3zI5YcKjO",
+                    PasswordHash = "$2a$11$hBca3//Dj470/EmhTgMll.5/qwdA6IIDQglUSrF0iYiHNtB4B0aYW",
                     UserRole = Role.Admin,
                     CreatedAt = new DateTime(2026, 5, 22, 0, 0, 0, DateTimeKind.Utc),
                 },
@@ -49,7 +48,7 @@ namespace LibraryManagementSystemV1.Data
                     Id = 3,
                     Username = "User",
                     Email = "user@library.com",
-                    PasswordHash = "$2a$11$e5383GLFV2QngfYGF8feguwPlfbb3g920EWq1WIS22TZJ40UnEO7q",
+                    PasswordHash = "$2a$11$hBca3//Dj470/EmhTgMll.5/qwdA6IIDQglUSrF0iYiHNtB4B0aYW",
                     UserRole = Role.User,
                     CreatedAt = new DateTime(2026, 5, 22, 0, 0, 0, DateTimeKind.Utc),
                 }

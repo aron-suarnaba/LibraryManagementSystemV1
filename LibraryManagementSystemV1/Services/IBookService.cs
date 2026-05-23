@@ -8,5 +8,6 @@ namespace LibraryManagementSystemV1.Services
         Task<bool> CreateBookAsync(Books book);
         Task<Books?> GetBookByIdAsync(int id);
         Task<bool> UpdateBookAsync(Books book);
+        Task<bool> DeleteBookAsync(int id);
     }
 }

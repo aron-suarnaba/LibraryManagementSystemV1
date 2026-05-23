@@ -80,5 +80,17 @@ namespace LibraryManagementSystemV1.Services
             return _context.Books.Any(e => e.BookId == id);
         }
 
+        public async Task<bool> DeleteBookAsync(int id)
+        {
+            var book = await _context.Books.FindAsync(id);
+            if (book == null)
+            {
+                return false;
+            }
+            _context.Books.Remove(book);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
     }
 }

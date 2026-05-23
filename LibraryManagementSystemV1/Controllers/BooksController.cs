@@ -81,5 +81,34 @@ namespace LibraryManagementSystemV1.Controllers
 
             return View("Index", viewModel);
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var book = await _bookService.GetBookByIdAsync(id);
+
+            if(book == null)
+            {
+                return NotFound();
+            }
+
+            return View(book);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            bool isDeleted = await _bookService.DeleteBookAsync(id);
+
+            if (!isDeleted)
+            {
+                TempData["ErrorMEssage"] = "Unable to delete the book. It may be missing or protected by system constraints.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            TempData["SuccessMessage"] = "Book was successfully removed from the system. ";
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
